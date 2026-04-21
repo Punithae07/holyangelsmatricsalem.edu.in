@@ -44,6 +44,146 @@
             display: inline-flex;
             animation: marquee 30s linear infinite;
         }
+
+        /* Text Shadow Classes */
+        .text-shadow-sm {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-shadow-lg {
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .text-shadow-xl {
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Dropdown Styles */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #6b2424;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+            border-top: 3px solid #fed65b;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: #4c0005;
+            border-left-color: #fed65b;
+            padding-left: 24px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.75rem;
+            margin-left: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 56px;
+            left: 0;
+            right: 0;
+            background: #4c0005;
+            flex-direction: column;
+            z-index: 40;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .mobile-menu a,
+        .mobile-menu button {
+            padding: 16px 24px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu button:hover {
+            background: #6b2424;
+            padding-left: 32px;
+        }
+
+        .mobile-submenu {
+            display: none;
+            background: #3a0004;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .mobile-submenu.show {
+            display: flex;
+        }
+
+        .mobile-submenu a {
+            padding-left: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+@media (max-width: 1024px) {
+            .desktop-nav {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu {
+                display: none !important;
+            }
+
+            .hamburger-btn {
+                display: none !important;
+            }
+        }
     </style>
     <script id="tailwind-config">
         tailwind.config = {
@@ -97,7 +237,8 @@
                         "error-container": "#ffdad6",
                         "on-primary-fixed-variant": "#8b181b",
                         "surface-container": "#ffe9e7",
-                        "surface-bright": "#fff8f7"
+                        "surface-bright": "#fff8f7",
+                        "title-green": "#244b17"
                     },
                     "borderRadius": {
                         "DEFAULT": "0.125rem",
@@ -119,73 +260,235 @@
 <body
     class="bg-background text-on-background font-body selection:bg-secondary-container selection:text-on-secondary-container">
     <!-- TopNavBar (Shared Component) -->
-    <header
-        class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/90 dark:bg-red-950/90 backdrop-blur-xl shadow-2xl shadow-red-950/10 dark:shadow-black/40">
+
         <!-- Top Tier -->
-        <div class="border-b border-surface-container-high/30">
-            <div class="max-w-[1440px] mx-auto px-8 py-4 flex justify-between items-center">
+        <div class="bg-white dark:bg-red-950/90 backdrop-blur-xl shadow-2xl shadow-red-950/10 dark:shadow-black/40 border-b border-surface-container-high/30">
+<div class="max-w-[1440px] mx-auto px-4 md:px-8 py-4 flex flex-col lg:flex-row justify-center items-center gap-4 lg:gap-0">
                 <!-- Logo Left -->
-                <div class="flex-shrink-0">
-                    <div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center p-2 shadow-lg">
-                        <span class="material-symbols-outlined text-white text-2xl"
-                            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <div class="flex-shrink-0 order-1 lg:order-1">
+                    <div class="w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center p-2">
+                        <img src="assets/logo-bg.png" alt="Logo">
                     </div>
                 </div>
                 <!-- Center Brand Info -->
-                <div class="text-center">
+                <div class="text-center order-2 lg:order-2 lg:flex-1 lg:mx-4">
                     <h1
-                        class="text-2xl font-bold text-red-900 dark:text-yellow-500 font-serif tracking-tight leading-none mb-1">
+                        class="text-2xl lg:text-[45px] font-bold text-title-green dark:text-title-green text-shadow-lg font-serif tracking-tight leading-none mb-1">
                         Holy Angels' Matric Hr. Sec. School</h1>
-                    <span class="text-[10px] uppercase tracking-[0.3em] text-on-surface-variant font-semibold">Salem,
-                        Tamil Nadu</span>
+                    <span class="text-sm lg:text-[25px] tracking-[0.1em] 
+                    text-red-800 font-semibold text-shadow">Salem - 636016, Tamil Nadu</span>
                 </div>
                 <!-- Jubilee Badge Right -->
-                <div class="flex-shrink-0">
+                <div class="flex-shrink-0 order-3 lg:order-3">
                     <div
-                        class="bg-secondary-container px-4 py-2 rounded-xl flex items-center gap-2 border border-secondary/20 shadow-sm">
-                        <span class="material-symbols-outlined text-on-secondary-container text-xl"
-                            style="font-variation-settings: 'FILL' 1;">celebration</span>
-                        <div class="flex flex-col leading-none">
-                            <span
-                                class="font-bold text-on-secondary-container text-[10px] uppercase tracking-tighter">Diamond</span>
-                            <span class="font-black text-on-secondary-container text-xs">60th JUBILEE</span>
-                        </div>
+                        class="w-24 h-24 lg:w-32 lg:h-32 px-2 lg:px-3 py-2 flex items-center gap-2">
+                        <img src="assets/logo2.gif" alt="Jubilee Badge">
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Bottom Tier Navigation -->
-        <div class="max-w-[1440px] mx-auto px-8">
-            <nav
-                class="flex justify-center items-center gap-10 h-14 font-serif text-base tracking-widest uppercase py-2">
-                <a class="text-yellow-600 dark:text-yellow-400 font-bold border-b-2 border-yellow-600 pb-1"
-                    href="#">Home</a>
-                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
-                    href="#">About Us</a>
-                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
-                    href="#">Academics</a>
-                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
-                    href="#">Management</a>
-                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
-                    href="#">Students</a>
-                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
-                    href="#">Faculty</a>
-            </nav>
+        <!-- Bottom Tier Navigation (Sticky) -->
+        <div class="bg-red-900 dark:bg-red-950 border-t border-red-800 w-full">
+            <div class="max-w-[1440px] mx-auto px-4 md:px-8 py-0 flex justify-between items-center h-14 relative">
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav hidden md:flex justify-center items-center gap-0 h-14 font-serif text-sm md:text-base tracking-wide uppercase py-0 w-full">
+                    <!-- Home -->
+                    <a class="text-yellow-400 dark:text-yellow-300 font-bold border-b-4 border-yellow-400 px-4 py-3 whitespace-nowrap hover:bg-red-800/50 transition-all duration-300"
+                        href="#home">Home</a>
+
+                    <!-- About Us with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            About Us <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#mission">Our Mission</a>
+                            <a href="#history">School History</a>
+                            <a href="#leadership">Leadership</a>
+                            <a href="#achievements">Achievements</a>
+                        </div>
+                    </div>
+
+                    <!-- Academics with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Academics <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#programs">Academic Programs</a>
+                            <a href="#curriculum">Curriculum</a>
+                            <a href="#results">Exam Results</a>
+                            <a href="#clubs">Clubs & Activities</a>
+                        </div>
+                    </div>
+
+                    <!-- Management with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Management <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#principal">Principal</a>
+                            <a href="#staff">Staff Directory</a>
+                            <a href="#board">Board Members</a>
+                            <a href="#committee">Management Committee</a>
+                        </div>
+                    </div>
+
+                    <!-- Students with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Students <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#admission">Admissions</a>
+                            <a href="#student-rules">Rules & Code</a>
+                            <a href="#student-corner">Student Corner</a>
+                            <a href="#notices">Notices</a>
+                        </div>
+                    </div>
+
+                    <!-- Faculty with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Faculty <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#faculty-profiles">Faculty Profiles</a>
+                            <a href="#qualification">Qualifications</a>
+                            <a href="#experience">Experience</a>
+                            <a href="#research">Research & Publications</a>
+                        </div>
+                    </div>
+
+                    <!-- News & Events -->
+                    <a class="text-red-100 dark:text-red-100 font-semibold px-4 py-3 whitespace-nowrap hover:bg-red-800/50 transition-all duration-300"
+                        href="#news">News & Events</a>
+
+                    <!-- Gallery with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Gallery <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#events-gallery">Events</a>
+                            <a href="#campus-gallery">Campus</a>
+                            <a href="#sports-gallery">Sports</a>
+                            <a href="#cultural-gallery">Cultural Programs</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button class="hamburger-btn xl:hidden 2xl:hidden text-red-100 flex items-center justify-center"
+                    onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="closeMobileMenu()">
+                <span>Home</span>
+            </a>
+
+            <!-- Mobile About Us with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>About Us</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#mission" onclick="closeMobileMenu()">Our Mission</a>
+                <a href="#history" onclick="closeMobileMenu()">School History</a>
+                <a href="#leadership" onclick="closeMobileMenu()">Leadership</a>
+                <a href="#achievements" onclick="closeMobileMenu()">Achievements</a>
+            </div>
+
+            <!-- Mobile Academics with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Academics</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#programs" onclick="closeMobileMenu()">Academic Programs</a>
+                <a href="#curriculum" onclick="closeMobileMenu()">Curriculum</a>
+                <a href="#results" onclick="closeMobileMenu()">Exam Results</a>
+                <a href="#clubs" onclick="closeMobileMenu()">Clubs & Activities</a>
+            </div>
+
+            <!-- Mobile Management with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Management</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#principal" onclick="closeMobileMenu()">Principal</a>
+                <a href="#staff" onclick="closeMobileMenu()">Staff Directory</a>
+                <a href="#board" onclick="closeMobileMenu()">Board Members</a>
+                <a href="#committee" onclick="closeMobileMenu()">Management Committee</a>
+            </div>
+
+            <!-- Mobile Students with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Students</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#admission" onclick="closeMobileMenu()">Admissions</a>
+                <a href="#student-rules" onclick="closeMobileMenu()">Rules & Code</a>
+                <a href="#student-corner" onclick="closeMobileMenu()">Student Corner</a>
+                <a href="#notices" onclick="closeMobileMenu()">Notices</a>
+            </div>
+
+            <!-- Mobile Faculty with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Faculty</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#faculty-profiles" onclick="closeMobileMenu()">Faculty Profiles</a>
+                <a href="#qualification" onclick="closeMobileMenu()">Qualifications</a>
+                <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+                <a href="#research" onclick="closeMobileMenu()">Research & Publications</a>
+            </div>
+
+            <a href="#news" onclick="closeMobileMenu()">
+                <span>News & Events</span>
+            </a>
+
+            <!-- Mobile Gallery with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Gallery</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#events-gallery" onclick="closeMobileMenu()">Events</a>
+                <a href="#campus-gallery" onclick="closeMobileMenu()">Campus</a>
+                <a href="#sports-gallery" onclick="closeMobileMenu()">Sports</a>
+                <a href="#cultural-gallery" onclick="closeMobileMenu()">Cultural Programs</a>
+            </div>
         </div>
     </header>
-    <main class="pt-[140px]"> <!-- Adjusted padding for two-tier header -->
+    <main> <!-- Adjusted padding for two-tier header -->
         <!-- Hero Section -->
         <section class="relative h-[870px] overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent z-10"></div>
             <img alt="School Campus Life" class="w-full h-full object-cover"
                 data-alt="Candid high-quality photo of smiling diverse Indian students in school uniforms walking through a sun-drenched colonial-style school corridor"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcyKfRhuh1UuSphk3VmZ0Z8GWV6-z5NZURTK6ZCox88OX0mJm-faYQjJyaE2N7hnFhU0uJ_5dxxRe1CnPbrlE1CmujHxbImh_LUDNV7VW6O58zU28ibdkWbr_gTOE6uNFjMqY8TBy5SC1_KfJliUe9Dsw6H0kNNYn8BdUF-S_VRVx2hCL2moCGHFhXuUfCEoK_a2gd1D3OCO4OaF-wGStD53dSMAFTR-LfyPVlJvs0Lk2msK4p_rPsizyvS0LpfJr3Ajg1Yr28Dyw" />
+                src="assets/slider1.jpg" />
             <div class="absolute inset-0 z-20 flex items-center px-16 max-w-7xl mx-auto">
                 <div class="max-w-2xl space-y-6">
                     <span
                         class="inline-block px-4 py-1 bg-secondary text-on-secondary font-bold tracking-widest text-xs uppercase rounded-full">Legacy
                         of Excellence</span>
-                    <h2 class="text-6xl md:text-8xl font-headline text-white leading-tight">Nurturing Minds, <br /><span
+                    <h2 class="text-6xl md:text-5xl font-headline text-white leading-tight">Nurturing Minds, <br /><span
                             class="italic text-secondary-fixed">Shaping Futures.</span></h2>
                     <p class="text-xl text-white/90 font-light leading-relaxed max-w-lg">Providing a holistic education
                         rooted in values and academic rigor for over six decades in the heart of Salem.</p>
@@ -230,37 +533,27 @@
             </div>
         </div>
         <!-- Welcome Section -->
-        <section class="py-24 px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+        <section class="py-20 px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
             <div class="md:col-span-7 space-y-8">
                 <div class="space-y-4">
-                    <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Welcome to Holy Angels</h3>
-                    <h2 class="text-5xl font-headline text-primary leading-tight">A Sanctuary of Learning and Personal
-                        Growth</h2>
+                    <h2 class="text-4xl font-bold font-headline text-primary leading-tight">Welcome To Holy Angels’ Matric Hr. Sec. School</h2>
                 </div>
                 <p class="text-lg text-on-surface-variant leading-relaxed">
-                    Holy Angels' Matriculation Higher Secondary School stands as a beacon of academic excellence and
-                    moral uprightness. For 60 years, we have been committed to fostering an environment where curiosity
-                    is encouraged, and character is built.
+                    “The goal of education is the advancement of knowledge and the dissemination of truth.” – John F. Kennedy
+Holy Angels Higher Secondary School, the portal of learning aims at imparting education that has the power to transform societies into a charming place of habitation. She provides her students with the protection they require from the hazards of exploitation and dishonour. She also helps them progress on the path of confidence and self-esteem marking their indelible imprints on the floral bases of the premises.
                 </p>
-                <div
-                    class="p-8 bg-surface-container-low rounded-2xl border-l-4 border-secondary space-y-4 italic text-on-surface font-headline text-xl">
-                    "Our mission is to empower every student with the knowledge, values, and skills required to become
-                    responsible global citizens and compassionate leaders."
-                </div>
+                <button
+                            class="px-8 py-4 bg-primary text-on-primary 
+                            rounded-xl font-bold hover:bg-primary-container 
+                            transition-all">Read More</button>
             </div>
             <div class="md:col-span-5 relative">
-                <div class="aspect-[4/5] rounded-[3rem] overflow-hidden editorial-shadow">
+                <div class="aspect-[4/5] overflow-hidden bg-white editorial-shadow">
                     <img alt="Principal" class="w-full h-full object-cover"
-                        data-alt="Professional portrait of a dignified female school principal in professional attire, warm office setting with bookshelves in soft focus background"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7d_eJIbXp2l95L3Iuk-2a6G_eyXwoDEII8Zen3ird5yGsUIbLs4YtKw9QiuZKuzgMySoSmm4W6UkEK88wrzRaQu_QhYVyw3_fz2UCLv_hfow8DfsK_-9rawKvX0R3hA5W62l2HjgoTNiLvoNgnaayIs72WH48r-XTjR9d4NroNX-_4a1neyunfY6NauDuTb8ZRK6s3uiW2NJagWecFqkisp3BMsxY8yhnaAtCoACmfQ5k7ilPcZd8L7V3KCyrtbmpXZh0f_SgriY" />
-                </div>
-                <div class="absolute -bottom-8 -left-8 bg-white p-8 rounded-3xl editorial-shadow max-w-[280px]">
-                    <h4 class="font-headline text-xl text-primary font-bold">Sr. Sherly Sebastian</h4>
-                    <p class="text-sm text-on-surface-variant mb-4">Principal's Message</p>
-                    <button class="text-primary font-bold underline flex items-center gap-2 group">
-                        Read More <span
-                            class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
-                    </button>
+                        data-alt="Professional portrait of a dignified 
+                        female school principal in professional attire, 
+                        warm office setting with bookshelves in soft focus background"
+                        src="assets/about-right.png" />
                 </div>
             </div>
         </section>
@@ -296,7 +589,7 @@
                 <div
                     class="bg-surface-container-lowest p-10 rounded-[2rem] editorial-shadow text-on-surface space-y-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2">
                     <div class="w-full flex justify-between items-center text-primary">
-                        <h3 class="text-2xl font-headline">Birthday Stars</h3>
+                        <h3 class="text-2xl font-headline">Birthday Celebrants</h3>
                         <span class="material-symbols-outlined text-secondary"
                             style="font-variation-settings: 'FILL' 1;">cake</span>
                     </div>
@@ -305,7 +598,7 @@
                             class="w-32 h-32 rounded-full overflow-hidden border-4 border-secondary-container p-1 mx-auto">
                             <img alt="Student Photo" class="w-full h-full object-cover rounded-full"
                                 data-alt="Smiling primary school student with a backpack, bright sunlit outdoors"
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK5YTegIHI-b8OljJ-lMXnIODWtXX_Qi9D3PztV5X8-vvjy1L0mXa-hBNfJ6k8SdBb6tI7rxsZ3vDIGTU_9P4Lo6D70lVHXDMCUFp2uniISj9JNtAzZ-9WWqgOeEElCnMdjJD0vsUc7nT0-VI46teZZBfgSaWqAYnxhXAtIptOSTalyc94cETZYpruDoXRocseFWM6ZzdDJRkoFLK2GMmJ013rO7rWn8l6j-XtAs7PCPl5wloUQexzKBlu4Zsd3jPKAZ-okgHSw64" />
+                                src="assets/birthday01.jpg" />
                         </div>
                         <div>
                             <h4 class="text-xl font-bold text-primary">Aryan Sharma</h4>
@@ -363,16 +656,15 @@
         <!-- Management Section -->
         <section class="py-24 max-w-7xl mx-auto px-8">
             <div class="text-center mb-16 space-y-4">
-                <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Our Leadership</h3>
-                <h2 class="text-5xl font-headline text-primary">The Visionaries</h2>
+                <h2 class="text-4xl font-bold font-headline text-primary">Our Management</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
                 <div class="bg-white p-10 rounded-3xl editorial-shadow text-center space-y-6">
                     <div
-                        class="w-40 h-40 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
+                        class="w-45 h-45 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
                         <img alt="Sr. Suchita" class="w-full h-full object-cover"
                             data-alt="Dignified mature woman in religious habit with a serene expression, professional headshot"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1SAyDMAzVEfoUUwicq6-xsiMQEww2eYhogImbkZ7o_dsokNW1qu4y8PnbZZ-dlM6bUPEpTsqxcLqJRxOx47g1TDqGNbChhBpnmjU_Wbe-bi6AM7hzVVjw5zNz8nyhcBHtvQRux3BOk0xz2Icr_Vr3gIkx43vDdKulYaFd1QNw9VnjrHcjeXEXZ41IvLmbXQKJ0bUuj-Im3FyN6O6H_HK3tyJPEVmT-stvOrAV_JR_b5rPUeY2aVA3R-1B1dhsjDTCsVHMgu9gHKE" />
+                            src="assets/our-magement01.jpg" />
                     </div>
                     <div>
                         <h4 class="text-2xl font-headline text-primary">Sr. Suchita</h4>
@@ -383,10 +675,10 @@
                 </div>
                 <div class="bg-white p-10 rounded-3xl editorial-shadow text-center space-y-6">
                     <div
-                        class="w-40 h-40 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
+                        class="w-45 h-45 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
                         <img alt="Sr. Sherly Sebastian" class="w-full h-full object-cover"
                             data-alt="Close up of school principal smiling, professional office environment"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfMJPdKX5voyXEsdm-fNiUDH4W5GBGFNL_JqksTrchec5qrZo2PHGZ2KE-GNaLCivsdvEaq2zUO44d1NyyoeWvUetiDy0Adh2QEbAvCmY9300pN-o-a9BnH0cL-a7BfedwHtQncdiV9VcM8EVxyJBiHgeUGrK8gRG-xje7i10Jd9_FbKf3NLTfqcQfyl6Ub3AEw-nJmMwLlJzjdvgdroMqBUOuAkG9EpWLXTeCQQpGN-bk7KAxJew0bbxVuksPue8-WlEhgvzIhO0" />
+                            src="assets/our-magement02.jpg" />
                     </div>
                     <div>
                         <h4 class="text-2xl font-headline text-primary">Sr. Sherly Sebastian</h4>
@@ -403,33 +695,25 @@
                 <!-- Videos -->
                 <div class="lg:col-span-5 space-y-6">
                     <h3 class="text-2xl font-headline text-primary flex items-center gap-2">
-                        <span class="material-symbols-outlined text-secondary">play_circle</span> Latest Highlights
+                        <span class="material-symbols-outlined text-secondary">
+                            play_circle</span> Latest Videos
                     </h3>
-                    <div class="aspect-video bg-black rounded-2xl overflow-hidden relative group">
-                        <img alt="Video Thumbnail" class="w-full h-full object-cover opacity-80"
-                            data-alt="Cinematic wide shot of school cultural festival stage with vibrant lighting and students performing"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0MFmUtWThIk6BtJx3p9bjKN_1LW7QwZZrQoNsZfNzTbbMbFGn9_KT1yno8GqzDYa6fIWDMeZZXGRPLT-myPyNCKF059isEGT1b5EXmJ-ZEHP2OgNr7Azow4vijMfO41On-t4zPFtme-rS3DbnyoqTpk1hKnXT6TH_d19MzYAQhz_aYiZJwmNSkYabYD41TeofyErj9nRw4kYoFYbKJnntL7WVW1oGIITyHTNzxlISNI-NO8nynIL6mAfsCgBt5NnmWIRQlqw9FN8" />
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <button
-                                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined text-4xl"
-                                    style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="space-y-4">
-                        <div
-                            class="flex gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors cursor-pointer border border-transparent hover:border-outline-variant">
-                            <div
-                                class="w-24 h-16 bg-surface-container-highest rounded-lg overflow-hidden flex-shrink-0">
-                                <img class="w-full h-full object-cover" data-alt="School choir singing"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxVa2RxXDdPVjG_RUoWUi9ufO1ujZE193E0fjKN4yUGlLH7ywxxy_6lgbpdwOXQ4fCWLMrQtiPte8XA-vly9WCvv3DDh_mTy5XO6MDxgn2ROvaBMxP06oX2Rg-i8dx7Zy765EX9Yhq4y1bsQsvE4vQ7T7-QHh5hPSnlF0TrhlhQXTK-GiHC7QVdH4llc2vwy9Z-rbuvLqAr9FpL4PVpnj_5gcIldW4h09Wkwg_cbBW2lojnE8gSFZ_e6rm60BPUZExGr3wbnsvLGY" />
-                            </div>
-                            <div>
-                                <h5 class="text-sm font-bold">Annual Day 2023 Gala</h5>
-                                <p class="text-xs text-on-surface-variant">March 12, 2024</p>
-                            </div>
-                        </div>
+<iframe 
+                        src="https://www.youtube.com/embed/videoseries?list=UCWN4xf91u2fQSQfLamQRkDg" 
+                        title="Latest Videos from Holy Angels School" 
+                        class="w-full aspect-video rounded-2xl" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin" 
+                        allowfullscreen>
+                    </iframe>
+<div class="mt-6 text-center">
+                        <p class="text-lg font-semibold text-primary mb-4">Latest Videos from Our Channel</p>
+                        <a href="https://www.youtube.com/channel/UCWN4xf91u2fQSQfLamQRkDg/videos" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-8 py-4 bg-secondary text-on-secondary font-bold rounded-xl hover:bg-secondary-container transition-all shadow-lg hover:shadow-xl">
+                            <span class="material-symbols-outlined">play_circle</span>
+                            More Videos
+                        </a>
                     </div>
                 </div>
                 <!-- School Toppers -->
@@ -437,33 +721,14 @@
                     <h3 class="text-2xl font-headline text-primary flex items-center gap-2">
                         <span class="material-symbols-outlined text-secondary">emoji_events</span> Our Toppers
                     </h3>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="space-y-2">
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="space-y-1">
                             <div
                                 class="aspect-square rounded-2xl overflow-hidden bg-surface-container-high relative group">
                                 <img class="w-full h-full object-cover transition-transform group-hover:scale-110"
                                     data-alt="Portrait of academic student achiever"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfZNppAGFwBQL7WZIjOx_rriEjcY2gk0-H1iPqrkTrz_Xxf7CNYno7zyHQ2_7CmftHaC7uy-m7fzo9FnqgEuIuUx_oS1ndh-J3IPlmyX6IcaEeDEzbKMtKU5QXWyBi5boWIvA1g0DmxxCEobEvTMixHKqqiFVJWmJW52RzlYoQ7Nb6U02Szf_Xuv03XpC9A4FXxLs05789NZxUheVIZDB99PL8znjtm0FnWYXk5RIXPMUDepjm2i8KzApuJztRs0eKAAr6odiABsk" />
-                                <div
-                                    class="absolute bottom-2 right-2 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded">
-                                    HSC</div>
-                            </div>
-                            <p class="text-center font-bold text-sm">Rahul K.</p>
-                            <p class="text-center text-xs text-on-surface-variant">498/500</p>
-                        </div>
-                        <div class="space-y-2">
-                            <div
-                                class="aspect-square rounded-2xl overflow-hidden bg-surface-container-high relative group">
-                                <img class="w-full h-full object-cover transition-transform group-hover:scale-110"
-                                    data-alt="Portrait of academic student achiever female"
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS2N_FqPsywwJ9rOodPn5BWMtHh0oFmAiSG9wdTQtSZSBq74Xgkj6i3Lr0QSa_zaRfwMgT-1GQ-K4_afv7Fbh1naGuUZc3VG7504ipp5mHmmdkvCviyB2akiUYVWwCSo53N6oqj4fLL6ITe41xhNVX6NAiJVWQAkFR9q5Ba_wQhRZXgIeBzCNKb3r4CT8uTOKsT07lacZuNARI25nKjw41RMLykrOzr_--XC63nZ66tMHqm6b1UqUULiXCZPMPIyN_L1QobatvbHc" />
-                                <div
-                                    class="absolute bottom-2 right-2 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded">
-                                    SSLC</div>
-                            </div>
-                            <p class="text-center font-bold text-sm">Meera J.</p>
-                            <p class="text-center text-xs text-on-surface-variant">495/500</p>
-                        </div>
+                                    src="assets/school-topers.jpg" />
+                            </div></div>
                     </div>
                     <button
                         class="w-full py-4 bg-surface-container-high text-primary font-bold rounded-xl hover:bg-surface-container-highest transition-all">View
@@ -507,22 +772,22 @@
         <section class="py-16 bg-primary">
             <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="text-center space-y-2">
-                    <span class="material-symbols-outlined text-secondary-container text-4xl">group</span>
+                    <span class="material-symbols-outlined text-secondary-container text-6xl">group</span>
                     <h4 class="text-4xl font-headline text-white font-bold">3284</h4>
                     <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Students</p>
                 </div>
                 <div class="text-center space-y-2">
-                    <span class="material-symbols-outlined text-secondary-container text-4xl">science</span>
+                    <span class="material-symbols-outlined text-secondary-container text-6xl">science</span>
                     <h4 class="text-4xl font-headline text-white font-bold">6</h4>
                     <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Labs</p>
                 </div>
                 <div class="text-center space-y-2">
-                    <span class="material-symbols-outlined text-secondary-container text-4xl">school</span>
+                    <span class="material-symbols-outlined text-secondary-container text-6xl">school</span>
                     <h4 class="text-4xl font-headline text-white font-bold">84</h4>
                     <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Teaching Staff</p>
                 </div>
                 <div class="text-center space-y-2">
-                    <span class="material-symbols-outlined text-secondary-container text-4xl">psychiatry</span>
+                    <span class="material-symbols-outlined text-secondary-container text-6xl">psychiatry</span>
                     <h4 class="text-4xl font-headline text-white font-bold">11</h4>
                     <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Non-Teaching</p>
                 </div>
@@ -532,8 +797,7 @@
         <section class="py-24 overflow-hidden bg-surface-container-low">
             <div class="max-w-7xl mx-auto px-8 mb-12 flex justify-between items-end">
                 <div class="space-y-4">
-                    <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Visual Journey</h3>
-                    <h2 class="text-5xl font-headline text-primary leading-tight">Glimpses of Life at Holy Angels</h2>
+                    <h2 class="text-4xl font-bold font-headline text-primary leading-tight">Latest Event Gallery</h2>
                 </div>
                 <div class="flex gap-4">
                     <button
@@ -550,17 +814,17 @@
                 <div class="min-w-[400px] h-80 rounded-3xl overflow-hidden shadow-xl">
                     <img class="w-full h-full object-cover"
                         data-alt="Wide shot of a crowded high-tech school auditorium during an event"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtijemcvmNbav7Sx52h16-pMHTNmFAvpKYuaua77FN9jap9OH59CYA6ietr3CRrQ0muYG0J3MZY4we0GpG-yqDCwIj3LZRgl0ykheYspZCUo6xx7RikVJtf0sE9u_uKVuvCks5rcRYDhMNOsAJnZid-k_aAOnUgOawe55qmApzwVCaA6xKfyiZtpo39W3y1TE84HDIrSoLCEUwZWwaoVhACJw2AEkuu9Ejy-6bC5UxEMaB2QZwxzTHyXNI60LOlxzLDlYUUy5QE3c" />
+                        src="assets/gallery01.jpg" />
                 </div>
                 <div class="min-w-[600px] h-80 rounded-3xl overflow-hidden shadow-xl">
                     <img class="w-full h-full object-cover"
                         data-alt="Students participating in a science experiment in a modern laboratory"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJBIVQCTK-9eBnT3ucnBMAWpYqNJKGlyjYc5xpT2djBXxPJIpJ-S70MxvUVgL5axekDex5XuiyUcA7Uws4zCJcqG8slAhv_UeLc2dNglaT_-cubd4H7venIDf2TTnBuK1HklFumFXzVQww4wqA2n2HszYQwqhvX6plIJQkccNkJZo8CmW2dzm0Z5kJbRsRclMwbeDzzsAJwuve5AXOOQy3iRauKUfvPCKXDEcO0Ak9uhy3qi-t9-RDw3z6biXWISGw_inBnTpqKZY" />
+                        src="assets/gallery02.jpg" />
                 </div>
                 <div class="min-w-[400px] h-80 rounded-3xl overflow-hidden shadow-xl">
                     <img class="w-full h-full object-cover"
                         data-alt="Outdoor school track and field with athletes warming up at sunset"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1XCaQNxJH-4g_pyJw2LdAi0DIdYr190bSalJrO15du9GYb_UA5lAkv3JYOF5gE9KMzWCtAOP4JJh6BtCgP-zDUjxh3PeCGS3hxkghOPS04rZkeGx3gL56Lfuk3S-xotFdwf0aSUn_0rYp0WQWPOGADDhjlNBWUOJEm1JvBcyIFJabALvvDYDLs2FCaQ9ba8zhAWsob3bqXZvouyRuGbc7wVFrcDlkB78KLUyWFhcwH9uzr0WZK3Q-cHi3LX_UAwoUWP3s0v4Phyw" />
+                        src="assets/gallery03.jpg" />
                 </div>
             </div>
             <div class="flex justify-center mt-12 gap-2">
@@ -570,22 +834,22 @@
             </div>
         </section>
         <!-- Newsletter -->
-        <section class="py-24 max-w-5xl mx-auto px-8">
+        <section class="py-10 max-w-7xl mx-auto px-8">
             <div
                 class="bg-surface-container-highest p-12 rounded-[3rem] text-center space-y-8 relative overflow-hidden">
                 <div class="absolute top-0 right-0 p-8 text-primary/5">
                     <span class="material-symbols-outlined text-[160px]">mail</span>
                 </div>
                 <div class="relative z-10 space-y-4">
-                    <h2 class="text-4xl font-headline text-primary">Stay Connected</h2>
-                    <p class="text-on-surface-variant max-w-lg mx-auto">Subscribe to our monthly newsletter to receive
-                        the latest updates, academic achievements, and event highlights directly to your inbox.</p>
+                    <h2 class="text-4xl font-headline text-primary">Subscribe to our monthly newsletter</h2>
                     <div class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto mt-8">
                         <input
                             class="flex-grow px-6 py-4 rounded-xl border-none bg-white text-on-surface focus:ring-2 focus:ring-primary editorial-shadow"
                             placeholder="Enter your email address" type="email" />
                         <button
-                            class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-all">Subscribe</button>
+                            class="px-8 py-4 bg-primary text-on-primary 
+                            rounded-xl font-bold hover:bg-primary-container 
+                            transition-all">Subscribe</button>
                     </div>
                 </div>
             </div>
@@ -597,36 +861,33 @@
             class="grid grid-cols-1 md:grid-cols-3 gap-16 px-12 max-w-7xl mx-auto text-left border-b border-white/5 pb-16">
             <div class="space-y-6">
                 <span class="text-2xl font-serif text-yellow-500 mb-6 block">Holy Angels' School</span>
+                <img src="assets/logo-bg.png" class="w-16 h-20" alt="">
                 <p class="text-red-100/70 text-sm leading-relaxed">
-                    Founded in 1964, Holy Angels' Matriculation Higher Secondary School is a premier educational
-                    institution in Salem, dedicated to academic excellence and moral integrity.
+                    Holy Angels’ Matric Higher Secondary School, the portal of learning aims at imparting education that has the power to transform societies into a charming place of habitation.
                 </p>
-                <div class="flex gap-4">
-                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
-                            class="material-symbols-outlined">social_leaderboard</span></a>
-                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
-                            class="material-symbols-outlined">mail</span></a>
-                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
-                            class="material-symbols-outlined">call</span></a>
-                </div>
             </div>
             <div class="space-y-6">
                 <h4 class="text-yellow-500 font-bold uppercase tracking-widest text-sm">Quick Links</h4>
                 <div class="grid grid-cols-2 gap-4">
                     <ul class="space-y-3">
                         <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
-                                href="#">History</a></li>
+                                href="#">About Us</a></li>
                         <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
-                                href="#">Admissions</a></li>
+                                href="#">Staff</a></li>
                         <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
-                                href="#">Alumni</a></li>
+                                href="#">Support</a></li>
+                                <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Who we are</a></li>
+                                <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Recent Post</a></li>
                     </ul>
                     <ul class="space-y-3">
                         <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
-                                href="#">Careers</a></li>
+                                href="#">Condition</a></li>
                         <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
-                                href="#">Contact Info</a></li>
-                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Fees Payment</a></li>
+                                href="#">Our Services</a></li>
+                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Contact Us</a></li>
+                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Rules & Regulations</a></li>
                     </ul>
                 </div>
             </div>
@@ -635,35 +896,84 @@
                 <ul class="space-y-4">
                     <li class="flex gap-3 text-red-100/70 text-sm">
                         <span class="material-symbols-outlined text-yellow-500">location_on</span>
-                        <span>Holy Angels' School, Fairlands, Salem - 636016, Tamil Nadu.</span>
+                        <span>Holy Angels’ Matric. Hr. Sec. School, Fairlands,Salem-636 016, Tamilnadu,India.</span>
                     </li>
                     <li class="flex gap-3 text-red-100/70 text-sm">
                         <span class="material-symbols-outlined text-yellow-500">call</span>
-                        <span>+91 427 231 4352, +91 427 231 6678</span>
+                        <span>+91 0427-2446969, 0427-4963969</span>
                     </li>
                     <li class="flex gap-3 text-red-100/70 text-sm">
                         <span class="material-symbols-outlined text-yellow-500">mail</span>
-                        <span>info@holyangelsalem.edu.in</span>
+                        <span>holyangels.salem@gmail.com</span>
                     </li>
                 </ul>
-                <div class="pt-4">
-                    <button
-                        class="bg-yellow-500 text-red-950 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-white transition-colors focus:ring-2 focus:ring-yellow-500 focus:ring-offset-4 focus:ring-offset-red-950">
-                        <span class="material-symbols-outlined"
-                            style="font-variation-settings: 'FILL' 1;">smartphone</span>
-                        School Mobile App
-                    </button>
-                </div>
             </div>
         </div>
         <div class="mt-8 px-12 max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-4 text-center">
-            <p class="text-red-100/40 text-xs">© 2024 Holy Angels' Matric Hr. Sec. School. All Rights Reserved.</p>
-            <div class="flex gap-6 text-red-100/40 text-xs">
-                <a class="hover:text-yellow-500 transition-colors" href="#">Privacy Policy</a>
-                <a class="hover:text-yellow-500 transition-colors" href="#">Terms of Service</a>
-            </div>
+            <p class="text-red-100/40 text-xs">Copyright © 2026 Holy Angels’  Matriculation Hr. Sec. School. 
+                All Rights Reserved. Powered by <a href="https://boscosofttech.com/" target="_blank" class="hover:text-yellow-500 transition-colors">BoscoSoft</a></p>
         </div>
     </footer>
+
+    <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('show');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('show');
+            
+            // Close all submenus
+            const submenus = document.querySelectorAll('.mobile-submenu');
+            submenus.forEach(submenu => {
+                submenu.classList.remove('show');
+            });
+        }
+
+        function toggleMobileSubmenu(button) {
+            const submenu = button.nextElementSibling;
+            submenu.classList.toggle('show');
+            
+            // Rotate the arrow icon
+            const icon = button.querySelector('.material-symbols-outlined');
+            if (submenu.classList.contains('show')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Desktop Dropdown Functions (optional enhancement)
+        function toggleDropdown(event) {
+            const navItem = event.currentTarget;
+            const dropdown = navItem.querySelector('.dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.add('block');
+            }
+        }
+
+        function closeDropdown(event) {
+            const navItem = event.currentTarget;
+            const dropdown = navItem.querySelector('.dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.remove('block');
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const header = document.querySelector('header');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburgerBtn = document.querySelector('.hamburger-btn');
+            
+            if (!header.contains(event.target) && !hamburgerBtn?.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
 </body>
 
 </html>

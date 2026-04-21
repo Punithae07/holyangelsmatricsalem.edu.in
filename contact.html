@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Holy Angels' Matric Hr. Sec. School | Salem</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 24px 40px -12px rgba(50, 18, 17, 0.06);
+        }
+
+        .ghost-border {
+            border: 1.5px solid rgba(224, 191, 188, 0.15);
+        }
+
+        .ghost-border:hover {
+            border-color: rgba(224, 191, 188, 0.3);
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: inline-flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        /* Text Shadow Classes */
+        .text-shadow-sm {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-shadow-lg {
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .text-shadow-xl {
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Dropdown Styles */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #6b2424;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+            border-top: 3px solid #fed65b;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .dropdown-menu a:hover {
+            background: #4c0005;
+            border-left-color: #fed65b;
+            padding-left: 24px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-arrow {
+            font-size: 0.75rem;
+            margin-left: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 56px;
+            left: 0;
+            right: 0;
+            background: #4c0005;
+            flex-direction: column;
+            z-index: 40;
+            max-height: calc(100vh - 56px);
+            overflow-y: auto;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .mobile-menu a,
+        .mobile-menu button {
+            padding: 16px 24px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .mobile-menu a:hover,
+        .mobile-menu button:hover {
+            background: #6b2424;
+            padding-left: 32px;
+        }
+
+        .mobile-submenu {
+            display: none;
+            background: #3a0004;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .mobile-submenu.show {
+            display: flex;
+        }
+
+        .mobile-submenu a {
+            padding-left: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+@media (max-width: 1024px) {
+            .desktop-nav {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-menu {
+                display: none !important;
+            }
+
+            .hamburger-btn {
+                display: none !important;
+            }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fff8f7",
+                        "tertiary-container": "#242c84",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-fixed": "#e0e0ff",
+                        "outline": "#8c716e",
+                        "primary-fixed-dim": "#ffb3ad",
+                        "on-secondary-fixed-variant": "#574500",
+                        "inverse-on-surface": "#ffedeb",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#410003",
+                        "on-background": "#321211",
+                        "surface-variant": "#ffdad7",
+                        "inverse-surface": "#4b2624",
+                        "surface-tint": "#ac312f",
+                        "on-tertiary-fixed-variant": "#353d95",
+                        "on-tertiary-fixed": "#000668",
+                        "outline-variant": "#e0bfbc",
+                        "surface-dim": "#ffcfcb",
+                        "surface-container-low": "#fff0ef",
+                        "primary-container": "#74030d",
+                        "on-primary-container": "#ff756d",
+                        "secondary-fixed-dim": "#e9c349",
+                        "surface-container-high": "#ffe1df",
+                        "secondary-container": "#fed65b",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "surface": "#fff8f7",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "inverse-primary": "#ffb3ad",
+                        "primary": "#4c0005",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-tertiary-container": "#9099f6",
+                        "on-secondary-container": "#745c00",
+                        "on-surface": "#321211",
+                        "on-surface-variant": "#58413f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#ffdad7",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "tertiary": "#071070",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#8b181b",
+                        "surface-container": "#ffe9e7",
+                        "surface-bright": "#fff8f7",
+                        "title-green": "#244b17"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background text-on-background font-body selection:bg-secondary-container selection:text-on-secondary-container">
+    <!-- TopNavBar (Shared Component) -->
+
+        <!-- Top Tier -->
+        <div class="bg-white dark:bg-red-950/90 backdrop-blur-xl shadow-2xl shadow-red-950/10 dark:shadow-black/40 border-b border-surface-container-high/30">
+<div class="max-w-[1440px] mx-auto px-4 md:px-8 py-4 flex flex-col lg:flex-row justify-center items-center gap-4 lg:gap-0">
+                <!-- Logo Left -->
+                <div class="flex-shrink-0 order-1 lg:order-1">
+                    <div class="w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center p-2">
+                        <img src="assets/logo-bg.png" alt="Logo">
+                    </div>
+                </div>
+                <!-- Center Brand Info -->
+                <div class="text-center order-2 lg:order-2 lg:flex-1 lg:mx-4">
+                    <h1
+                        class="text-2xl lg:text-[45px] font-bold text-title-green dark:text-title-green text-shadow-lg font-serif tracking-tight leading-none mb-1">
+                        Holy Angels' Matric Hr. Sec. School</h1>
+                    <span class="text-sm lg:text-[25px] tracking-[0.1em] 
+                    text-red-800 font-semibold text-shadow">Salem - 636016, Tamil Nadu</span>
+                </div>
+                <!-- Jubilee Badge Right -->
+                <div class="flex-shrink-0 order-3 lg:order-3">
+                    <div
+                        class="w-24 h-24 lg:w-32 lg:h-32 px-2 lg:px-3 py-2 flex items-center gap-2">
+                        <img src="assets/logo2.gif" alt="Jubilee Badge">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Tier Navigation (Sticky) -->
+        <div class="bg-red-900 dark:bg-red-950 border-t border-red-800 w-full">
+            <div class="max-w-[1440px] mx-auto px-4 md:px-8 py-0 flex justify-between items-center h-14 relative">
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav hidden md:flex justify-center items-center gap-0 h-14 font-serif text-sm md:text-base tracking-wide uppercase py-0 w-full">
+                    <!-- Home -->
+                    <a class="text-yellow-400 dark:text-yellow-300 font-bold border-b-4 border-yellow-400 px-4 py-3 whitespace-nowrap hover:bg-red-800/50 transition-all duration-300"
+                        href="#home">Home</a>
+
+                    <!-- About Us with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            About Us <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#mission">Our Mission</a>
+                            <a href="#history">School History</a>
+                            <a href="#leadership">Leadership</a>
+                            <a href="#achievements">Achievements</a>
+                        </div>
+                    </div>
+
+                    <!-- Academics with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Academics <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#programs">Academic Programs</a>
+                            <a href="#curriculum">Curriculum</a>
+                            <a href="#results">Exam Results</a>
+                            <a href="#clubs">Clubs & Activities</a>
+                        </div>
+                    </div>
+
+                    <!-- Management with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Management <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#principal">Principal</a>
+                            <a href="#staff">Staff Directory</a>
+                            <a href="#board">Board Members</a>
+                            <a href="#committee">Management Committee</a>
+                        </div>
+                    </div>
+
+                    <!-- Students with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Students <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#admission">Admissions</a>
+                            <a href="#student-rules">Rules & Code</a>
+                            <a href="#student-corner">Student Corner</a>
+                            <a href="#notices">Notices</a>
+                        </div>
+                    </div>
+
+                    <!-- Faculty with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Faculty <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#faculty-profiles">Faculty Profiles</a>
+                            <a href="#qualification">Qualifications</a>
+                            <a href="#experience">Experience</a>
+                            <a href="#research">Research & Publications</a>
+                        </div>
+                    </div>
+
+                    <!-- News & Events -->
+                    <a class="text-red-100 dark:text-red-100 font-semibold px-4 py-3 whitespace-nowrap hover:bg-red-800/50 transition-all duration-300"
+                        href="#news">News & Events</a>
+
+                    <!-- Gallery with Submenu -->
+                    <div class="nav-item group h-full flex items-center px-4 py-3 cursor-pointer hover:bg-red-800/50 transition-all duration-300 relative"
+                        onmouseenter="toggleDropdown(event)" onmouseleave="closeDropdown(event)">
+                        <button class="text-red-100 dark:text-red-100 font-semibold flex items-center gap-1 whitespace-nowrap">
+                            Gallery <span class="dropdown-arrow text-xs">▼</span>
+                        </button>
+                        <div class="dropdown-menu hidden group-hover:block absolute">
+                            <a href="#events-gallery">Events</a>
+                            <a href="#campus-gallery">Campus</a>
+                            <a href="#sports-gallery">Sports</a>
+                            <a href="#cultural-gallery">Cultural Programs</a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button class="hamburger-btn xl:hidden 2xl:hidden text-red-100 flex items-center justify-center"
+                    onclick="toggleMobileMenu()">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="closeMobileMenu()">
+                <span>Home</span>
+            </a>
+
+            <!-- Mobile About Us with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>About Us</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#mission" onclick="closeMobileMenu()">Our Mission</a>
+                <a href="#history" onclick="closeMobileMenu()">School History</a>
+                <a href="#leadership" onclick="closeMobileMenu()">Leadership</a>
+                <a href="#achievements" onclick="closeMobileMenu()">Achievements</a>
+            </div>
+
+            <!-- Mobile Academics with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Academics</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#programs" onclick="closeMobileMenu()">Academic Programs</a>
+                <a href="#curriculum" onclick="closeMobileMenu()">Curriculum</a>
+                <a href="#results" onclick="closeMobileMenu()">Exam Results</a>
+                <a href="#clubs" onclick="closeMobileMenu()">Clubs & Activities</a>
+            </div>
+
+            <!-- Mobile Management with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Management</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#principal" onclick="closeMobileMenu()">Principal</a>
+                <a href="#staff" onclick="closeMobileMenu()">Staff Directory</a>
+                <a href="#board" onclick="closeMobileMenu()">Board Members</a>
+                <a href="#committee" onclick="closeMobileMenu()">Management Committee</a>
+            </div>
+
+            <!-- Mobile Students with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Students</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#admission" onclick="closeMobileMenu()">Admissions</a>
+                <a href="#student-rules" onclick="closeMobileMenu()">Rules & Code</a>
+                <a href="#student-corner" onclick="closeMobileMenu()">Student Corner</a>
+                <a href="#notices" onclick="closeMobileMenu()">Notices</a>
+            </div>
+
+            <!-- Mobile Faculty with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Faculty</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#faculty-profiles" onclick="closeMobileMenu()">Faculty Profiles</a>
+                <a href="#qualification" onclick="closeMobileMenu()">Qualifications</a>
+                <a href="#experience" onclick="closeMobileMenu()">Experience</a>
+                <a href="#research" onclick="closeMobileMenu()">Research & Publications</a>
+            </div>
+
+            <a href="#news" onclick="closeMobileMenu()">
+                <span>News & Events</span>
+            </a>
+
+            <!-- Mobile Gallery with Submenu -->
+            <button onclick="toggleMobileSubmenu(this)">
+                <span>Gallery</span>
+                <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div class="mobile-submenu">
+                <a href="#events-gallery" onclick="closeMobileMenu()">Events</a>
+                <a href="#campus-gallery" onclick="closeMobileMenu()">Campus</a>
+                <a href="#sports-gallery" onclick="closeMobileMenu()">Sports</a>
+                <a href="#cultural-gallery" onclick="closeMobileMenu()">Cultural Programs</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Breadcrumb Hero with Background Image -->
+        <section class="relative h-96 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-black/50  bg-gradient-to-r from-primary/80 via-primary/60 to-secondary/50"></div>
+            <img class="absolute inset-0 bg-black/50  w-full h-full object-cover" 
+                 src="assets/slider2.jpg" 
+                 alt="Contact Hero Background - School Campus" />
+                  <!-- Overlay Layer -->
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="relative z-10 text-center text-white max-w-4xl mx-6 px-4">
+                <nav class="flex items-center justify-center mb-6 text-sm text-white/80" aria-label="Breadcrumb">
+                    <a href="index.html" class="hover:text-secondary transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-xs">home</span>
+                        Home
+                    </a>
+                    <span class="mx-2">/</span>
+                    <span class="font-semibold text-secondary">Contact</span>
+                </nav>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tight mb-4 text-shadow-xl">
+                    Contact <span class="text-secondary">Us</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 font-light leading-relaxed max-w-2xl mx-auto">
+                    Get In Touch With Our Admissions Team
+                </p>
+            </div>
+        </section>
+        <!-- Main Content -->
+        <div class="pt-24 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <!-- Main Layout: Bento-Inspired Asymmetry -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+                <!-- Left Column: Contact Details & Map -->
+                <div class="lg:col-span-5 space-y-8">
+                <!-- Contact Info Card -->
+                <div class="bg-surface-container-low p-10 rounded-xl relative overflow-hidden group">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full transition-all duration-500 group-hover:scale-110">
+                    </div>
+                    <h2 class="text-2xl font-headline font-semibold text-primary mb-10">Direct Connectivity</h2>
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-white"
+                                    data-icon="location_on">location_on</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-label text-secondary font-bold uppercase tracking-widest mb-1">
+                                    Our Campus</p>
+                                <p class="text-on-surface font-body leading-snug">Holy Angels' Matric. Hr. Sec. School, Fairlands, Salem-636 016, Tamilnadu, India.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-white" data-icon="call">call</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-label text-secondary font-bold uppercase tracking-widest mb-1">
+                                    Phone Enquiries</p>
+                                <p class="text-on-surface font-body">+91 0427-2446969, 0427-4963969</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-white" data-icon="mail">mail</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-label text-secondary font-bold uppercase tracking-widest mb-1">
+                                    Email Correspondence</p>
+                                <a class="text-on-surface font-body hover:text-secondary transition-colors underline decoration-outline-variant/30 underline-offset-4"
+                                    href="mailto:holyangels.salem@gmail.com">holyangels.salem@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Map Placeholder with "Ghost Border" -->
+                <div
+                    class="rounded-xl overflow-hidden shadow-2xl shadow-primary/5 outline outline-1 outline-outline-variant/15 group">
+<iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3261.0853267875486!2d78.1448053!3d11.6804103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf0f897002383%3A0x18ac04eae495f3b9!2sHoly%20Angels'%20Matric%20Hr.Sec.School!5e1!3m2!1sen!2sin!4v1776770636113!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <!-- Right Column: Contact Form -->
+            <div class="lg:col-span-7">
+                <div
+                    class="bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-2xl shadow-primary/5 outline outline-1 outline-outline-variant/15">
+                    <div class="mb-10">
+                        <h2 class="text-3xl font-headline font-bold text-primary mb-2">Send a Message</h2>
+                        <div class="h-1 w-20 bg-secondary rounded-full"></div>
+                    </div>
+                    <form class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="relative">
+                                <label class="block text-sm font-label font-semibold text-on-surface-variant mb-2">Full
+                                    Name</label>
+                                <input
+                                    class="w-full bg-surface-container-low border-none rounded-none p-4 focus:ring-0 focus:outline-none transition-all"
+                                    placeholder="Enter your name" type="text" />
+                                <div class="absolute bottom-0 left-0 h-0.5 bg-primary w-0 transition-all duration-300">
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <label class="block text-sm font-label font-semibold text-on-surface-variant mb-2">Email
+                                    Address</label>
+                                <input
+                                    class="w-full bg-surface-container-low border-none rounded-none p-4 focus:ring-0 focus:outline-none transition-all"
+                                    placeholder="name@example.com" type="email" />
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <label class="block text-sm font-label font-semibold text-on-surface-variant mb-2">Subject
+                                of Inquiry</label>
+                            <input
+                                class="w-full bg-surface-container-low border-none rounded-none p-4 focus:ring-0 focus:outline-none transition-all"
+                                placeholder="Admissions, Careers, Academic Info..." type="text" />
+                        </div>
+                        <div class="relative">
+                            <label
+                                class="block text-sm font-label font-semibold text-on-surface-variant mb-2">Message</label>
+                            <textarea
+                                class="w-full bg-surface-container-low border-none rounded-none p-4 focus:ring-0 focus:outline-none transition-all resize-none"
+                                placeholder="How can we assist you today?" rows="6"></textarea>
+                        </div>
+                        <div class="pt-4">
+                            <button
+                                class="group flex items-center justify-center gap-3 bg-primary text-on-primary px-10 py-5 rounded-xl font-bold tracking-widest uppercase text-sm hover:bg-primary-container transition-all shadow-xl shadow-primary/20 active:scale-95"
+                                type="submit">
+                                Send Message
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                                    data-icon="arrow_right_alt">arrow_right_alt</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <footer class="bg-red-950 dark:bg-black w-full pt-20 pb-10">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-16 px-12 max-w-7xl mx-auto text-left border-b border-white/5 pb-16">
+            <div class="space-y-6">
+                <span class="text-2xl font-serif text-yellow-500 mb-6 block">Holy Angels' School</span>
+                <img src="assets/logo-bg.png" class="w-16 h-20" alt="">
+                <p class="text-red-100/70 text-sm leading-relaxed">
+                    Holy Angels’ Matric Higher Secondary School, the portal of learning aims at imparting education that has the power to transform societies into a charming place of habitation.
+                </p>
+            </div>
+            <div class="space-y-6">
+                <h4 class="text-yellow-500 font-bold uppercase tracking-widest text-sm">Quick Links</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <ul class="space-y-3">
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">About Us</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Staff</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Support</a></li>
+                                <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Who we are</a></li>
+                                <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Recent Post</a></li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Condition</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Our Services</a></li>
+                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Contact Us</a></li>
+                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Rules & Regulations</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h4 class="text-yellow-500 font-bold uppercase tracking-widest text-sm">Contact Details</h4>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">location_on</span>
+                        <span>Holy Angels’ Matric. Hr. Sec. School, Fairlands,Salem-636 016, Tamilnadu,India.</span>
+                    </li>
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">call</span>
+                        <span>+91 0427-2446969, 0427-4963969</span>
+                    </li>
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">mail</span>
+                        <span>holyangels.salem@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-8 px-12 max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-4 text-center">
+            <p class="text-red-100/40 text-xs">Copyright © 2026 Holy Angels’  Matriculation Hr. Sec. School. 
+                All Rights Reserved. Powered by <a href="https://boscosofttech.com/" target="_blank" class="hover:text-yellow-500 transition-colors">BoscoSoft</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('show');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('show');
+            
+            // Close all submenus
+            const submenus = document.querySelectorAll('.mobile-submenu');
+            submenus.forEach(submenu => {
+                submenu.classList.remove('show');
+            });
+        }
+
+        function toggleMobileSubmenu(button) {
+            const submenu = button.nextElementSibling;
+            submenu.classList.toggle('show');
+            
+            // Rotate the arrow icon
+            const icon = button.querySelector('.material-symbols-outlined');
+            if (submenu.classList.contains('show')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Desktop Dropdown Functions (optional enhancement)
+        function toggleDropdown(event) {
+            const navItem = event.currentTarget;
+            const dropdown = navItem.querySelector('.dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.add('block');
+            }
+        }
+
+        function closeDropdown(event) {
+            const navItem = event.currentTarget;
+            const dropdown = navItem.querySelector('.dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.remove('block');
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const header = document.querySelector('header');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburgerBtn = document.querySelector('.hamburger-btn');
+            
+            if (!header.contains(event.target) && !hamburgerBtn?.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+
+</html>
