@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Holy Angels' Matric Hr. Sec. School | Salem</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 24px 40px -12px rgba(50, 18, 17, 0.06);
+        }
+
+        .ghost-border {
+            border: 1.5px solid rgba(224, 191, 188, 0.15);
+        }
+
+        .ghost-border:hover {
+            border-color: rgba(224, 191, 188, 0.3);
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: inline-flex;
+            animation: marquee 30s linear infinite;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fff8f7",
+                        "tertiary-container": "#242c84",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-fixed": "#e0e0ff",
+                        "outline": "#8c716e",
+                        "primary-fixed-dim": "#ffb3ad",
+                        "on-secondary-fixed-variant": "#574500",
+                        "inverse-on-surface": "#ffedeb",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#410003",
+                        "on-background": "#321211",
+                        "surface-variant": "#ffdad7",
+                        "inverse-surface": "#4b2624",
+                        "surface-tint": "#ac312f",
+                        "on-tertiary-fixed-variant": "#353d95",
+                        "on-tertiary-fixed": "#000668",
+                        "outline-variant": "#e0bfbc",
+                        "surface-dim": "#ffcfcb",
+                        "surface-container-low": "#fff0ef",
+                        "primary-container": "#74030d",
+                        "on-primary-container": "#ff756d",
+                        "secondary-fixed-dim": "#e9c349",
+                        "surface-container-high": "#ffe1df",
+                        "secondary-container": "#fed65b",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "surface": "#fff8f7",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "inverse-primary": "#ffb3ad",
+                        "primary": "#4c0005",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#735c00",
+                        "on-tertiary-container": "#9099f6",
+                        "on-secondary-container": "#745c00",
+                        "on-surface": "#321211",
+                        "on-surface-variant": "#58413f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#ffdad7",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "tertiary": "#071070",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#8b181b",
+                        "surface-container": "#ffe9e7",
+                        "surface-bright": "#fff8f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background text-on-background font-body selection:bg-secondary-container selection:text-on-secondary-container">
+    <!-- TopNavBar (Shared Component) -->
+    <header
+        class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/90 dark:bg-red-950/90 backdrop-blur-xl shadow-2xl shadow-red-950/10 dark:shadow-black/40">
+        <!-- Top Tier -->
+        <div class="border-b border-surface-container-high/30">
+            <div class="max-w-[1440px] mx-auto px-8 py-4 flex justify-between items-center">
+                <!-- Logo Left -->
+                <div class="flex-shrink-0">
+                    <div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center p-2 shadow-lg">
+                        <span class="material-symbols-outlined text-white text-2xl"
+                            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    </div>
+                </div>
+                <!-- Center Brand Info -->
+                <div class="text-center">
+                    <h1
+                        class="text-2xl font-bold text-red-900 dark:text-yellow-500 font-serif tracking-tight leading-none mb-1">
+                        Holy Angels' Matric Hr. Sec. School</h1>
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-on-surface-variant font-semibold">Salem,
+                        Tamil Nadu</span>
+                </div>
+                <!-- Jubilee Badge Right -->
+                <div class="flex-shrink-0">
+                    <div
+                        class="bg-secondary-container px-4 py-2 rounded-xl flex items-center gap-2 border border-secondary/20 shadow-sm">
+                        <span class="material-symbols-outlined text-on-secondary-container text-xl"
+                            style="font-variation-settings: 'FILL' 1;">celebration</span>
+                        <div class="flex flex-col leading-none">
+                            <span
+                                class="font-bold text-on-secondary-container text-[10px] uppercase tracking-tighter">Diamond</span>
+                            <span class="font-black text-on-secondary-container text-xs">60th JUBILEE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Tier Navigation -->
+        <div class="max-w-[1440px] mx-auto px-8">
+            <nav
+                class="flex justify-center items-center gap-10 h-14 font-serif text-base tracking-widest uppercase py-2">
+                <a class="text-yellow-600 dark:text-yellow-400 font-bold border-b-2 border-yellow-600 pb-1"
+                    href="#">Home</a>
+                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
+                    href="#">About Us</a>
+                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
+                    href="#">Academics</a>
+                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
+                    href="#">Management</a>
+                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
+                    href="#">Students</a>
+                <a class="text-red-900/80 dark:text-red-100/80 hover:text-yellow-600 transition-all duration-300"
+                    href="#">Faculty</a>
+            </nav>
+        </div>
+    </header>
+    <main class="pt-[140px]"> <!-- Adjusted padding for two-tier header -->
+        <!-- Hero Section -->
+        <section class="relative h-[870px] overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent z-10"></div>
+            <img alt="School Campus Life" class="w-full h-full object-cover"
+                data-alt="Candid high-quality photo of smiling diverse Indian students in school uniforms walking through a sun-drenched colonial-style school corridor"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcyKfRhuh1UuSphk3VmZ0Z8GWV6-z5NZURTK6ZCox88OX0mJm-faYQjJyaE2N7hnFhU0uJ_5dxxRe1CnPbrlE1CmujHxbImh_LUDNV7VW6O58zU28ibdkWbr_gTOE6uNFjMqY8TBy5SC1_KfJliUe9Dsw6H0kNNYn8BdUF-S_VRVx2hCL2moCGHFhXuUfCEoK_a2gd1D3OCO4OaF-wGStD53dSMAFTR-LfyPVlJvs0Lk2msK4p_rPsizyvS0LpfJr3Ajg1Yr28Dyw" />
+            <div class="absolute inset-0 z-20 flex items-center px-16 max-w-7xl mx-auto">
+                <div class="max-w-2xl space-y-6">
+                    <span
+                        class="inline-block px-4 py-1 bg-secondary text-on-secondary font-bold tracking-widest text-xs uppercase rounded-full">Legacy
+                        of Excellence</span>
+                    <h2 class="text-6xl md:text-8xl font-headline text-white leading-tight">Nurturing Minds, <br /><span
+                            class="italic text-secondary-fixed">Shaping Futures.</span></h2>
+                    <p class="text-xl text-white/90 font-light leading-relaxed max-w-lg">Providing a holistic education
+                        rooted in values and academic rigor for over six decades in the heart of Salem.</p>
+                    <div class="flex gap-4">
+                        <button
+                            class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-all flex items-center gap-2 group">
+                            Explore Academics <span
+                                class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Flash News -->
+        <div class="bg-primary py-3 overflow-hidden whitespace-nowrap relative border-y border-secondary/20">
+            <div class="flex gap-12 animate-marquee items-center">
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">emergency</span> ADMISSIONS OPEN FOR 2024-25
+                    ACADEMIC YEAR
+                </span>
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">award_star</span> STATE LEVEL TOPPER IN H.SC
+                    EXAMINATION 2023
+                </span>
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">calendar_today</span> DIAMOND JUBILEE CELEBRATIONS
+                    STARTING OCTOBER 15TH
+                </span>
+                <!-- Repeated for seamless marquee -->
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">emergency</span> ADMISSIONS OPEN FOR 2024-25
+                    ACADEMIC YEAR
+                </span>
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">award_star</span> STATE LEVEL TOPPER IN H.SC
+                    EXAMINATION 2023
+                </span>
+                <span class="text-secondary-fixed font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">calendar_today</span> DIAMOND JUBILEE CELEBRATIONS
+                    STARTING OCTOBER 15TH
+                </span>
+            </div>
+        </div>
+        <!-- Welcome Section -->
+        <section class="py-24 px-8 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-7 space-y-8">
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Welcome to Holy Angels</h3>
+                    <h2 class="text-5xl font-headline text-primary leading-tight">A Sanctuary of Learning and Personal
+                        Growth</h2>
+                </div>
+                <p class="text-lg text-on-surface-variant leading-relaxed">
+                    Holy Angels' Matriculation Higher Secondary School stands as a beacon of academic excellence and
+                    moral uprightness. For 60 years, we have been committed to fostering an environment where curiosity
+                    is encouraged, and character is built.
+                </p>
+                <div
+                    class="p-8 bg-surface-container-low rounded-2xl border-l-4 border-secondary space-y-4 italic text-on-surface font-headline text-xl">
+                    "Our mission is to empower every student with the knowledge, values, and skills required to become
+                    responsible global citizens and compassionate leaders."
+                </div>
+            </div>
+            <div class="md:col-span-5 relative">
+                <div class="aspect-[4/5] rounded-[3rem] overflow-hidden editorial-shadow">
+                    <img alt="Principal" class="w-full h-full object-cover"
+                        data-alt="Professional portrait of a dignified female school principal in professional attire, warm office setting with bookshelves in soft focus background"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7d_eJIbXp2l95L3Iuk-2a6G_eyXwoDEII8Zen3ird5yGsUIbLs4YtKw9QiuZKuzgMySoSmm4W6UkEK88wrzRaQu_QhYVyw3_fz2UCLv_hfow8DfsK_-9rawKvX0R3hA5W62l2HjgoTNiLvoNgnaayIs72WH48r-XTjR9d4NroNX-_4a1neyunfY6NauDuTb8ZRK6s3uiW2NJagWecFqkisp3BMsxY8yhnaAtCoACmfQ5k7ilPcZd8L7V3KCyrtbmpXZh0f_SgriY" />
+                </div>
+                <div class="absolute -bottom-8 -left-8 bg-white p-8 rounded-3xl editorial-shadow max-w-[280px]">
+                    <h4 class="font-headline text-xl text-primary font-bold">Sr. Sherly Sebastian</h4>
+                    <p class="text-sm text-on-surface-variant mb-4">Principal's Message</p>
+                    <button class="text-primary font-bold underline flex items-center gap-2 group">
+                        Read More <span
+                            class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Info Cards (Bento Style) -->
+        <section class="bg-surface-container-low py-24">
+            <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Latest News -->
+                <div
+                    class="bg-primary p-10 rounded-[2rem] text-white space-y-8 ghost-border transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-headline">Latest News</h3>
+                        <span class="material-symbols-outlined text-secondary-fixed">newspaper</span>
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="border-b border-white/10 pb-4 group cursor-pointer">
+                            <span class="text-xs text-white/60 block mb-1">Sep 12, 2024</span>
+                            <p class="font-medium group-hover:text-secondary-fixed transition-colors">Inter-School
+                                Science Fair Winners Announced</p>
+                        </li>
+                        <li class="border-b border-white/10 pb-4 group cursor-pointer">
+                            <span class="text-xs text-white/60 block mb-1">Sep 08, 2024</span>
+                            <p class="font-medium group-hover:text-secondary-fixed transition-colors">Annual Sports Day
+                                Registration Begins</p>
+                        </li>
+                        <li class="group cursor-pointer">
+                            <span class="text-xs text-white/60 block mb-1">Sep 05, 2024</span>
+                            <p class="font-medium group-hover:text-secondary-fixed transition-colors">Teacher's Day
+                                Celebration Highlights</p>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Birthday Celebrants -->
+                <div
+                    class="bg-surface-container-lowest p-10 rounded-[2rem] editorial-shadow text-on-surface space-y-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-full flex justify-between items-center text-primary">
+                        <h3 class="text-2xl font-headline">Birthday Stars</h3>
+                        <span class="material-symbols-outlined text-secondary"
+                            style="font-variation-settings: 'FILL' 1;">cake</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="w-32 h-32 rounded-full overflow-hidden border-4 border-secondary-container p-1 mx-auto">
+                            <img alt="Student Photo" class="w-full h-full object-cover rounded-full"
+                                data-alt="Smiling primary school student with a backpack, bright sunlit outdoors"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK5YTegIHI-b8OljJ-lMXnIODWtXX_Qi9D3PztV5X8-vvjy1L0mXa-hBNfJ6k8SdBb6tI7rxsZ3vDIGTU_9P4Lo6D70lVHXDMCUFp2uniISj9JNtAzZ-9WWqgOeEElCnMdjJD0vsUc7nT0-VI46teZZBfgSaWqAYnxhXAtIptOSTalyc94cETZYpruDoXRocseFWM6ZzdDJRkoFLK2GMmJ013rO7rWn8l6j-XtAs7PCPl5wloUQexzKBlu4Zsd3jPKAZ-okgHSw64" />
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-primary">Aryan Sharma</h4>
+                            <p class="text-sm text-on-surface-variant">Class 8-B</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-2 h-2 rounded-full bg-secondary"></div>
+                        <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+                        <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+                    </div>
+                </div>
+                <!-- Upcoming Events -->
+                <div
+                    class="bg-tertiary p-10 rounded-[2rem] text-white space-y-8 transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-headline">Upcoming Events</h3>
+                        <span class="material-symbols-outlined text-tertiary-fixed-dim">event</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-tertiary-container px-3 py-2 rounded-xl text-center min-w-[60px]">
+                                <span class="block text-lg font-bold">22</span>
+                                <span class="text-[10px] uppercase tracking-tighter">Sept</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Parents-Teachers Meet</h4>
+                                <p class="text-xs text-white/60">09:00 AM - Auditorium</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-tertiary-container px-3 py-2 rounded-xl text-center min-w-[60px]">
+                                <span class="block text-lg font-bold">05</span>
+                                <span class="text-[10px] uppercase tracking-tighter">Oct</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Alumni Reunion 2024</h4>
+                                <p class="text-xs text-white/60">05:00 PM - Main Lawn</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="bg-tertiary-container px-3 py-2 rounded-xl text-center min-w-[60px]">
+                                <span class="block text-lg font-bold">14</span>
+                                <span class="text-[10px] uppercase tracking-tighter">Oct</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Quarterly Exams</h4>
+                                <p class="text-xs text-white/60">Across all grades</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Management Section -->
+        <section class="py-24 max-w-7xl mx-auto px-8">
+            <div class="text-center mb-16 space-y-4">
+                <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Our Leadership</h3>
+                <h2 class="text-5xl font-headline text-primary">The Visionaries</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="bg-white p-10 rounded-3xl editorial-shadow text-center space-y-6">
+                    <div
+                        class="w-40 h-40 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
+                        <img alt="Sr. Suchita" class="w-full h-full object-cover"
+                            data-alt="Dignified mature woman in religious habit with a serene expression, professional headshot"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1SAyDMAzVEfoUUwicq6-xsiMQEww2eYhogImbkZ7o_dsokNW1qu4y8PnbZZ-dlM6bUPEpTsqxcLqJRxOx47g1TDqGNbChhBpnmjU_Wbe-bi6AM7hzVVjw5zNz8nyhcBHtvQRux3BOk0xz2Icr_Vr3gIkx43vDdKulYaFd1QNw9VnjrHcjeXEXZ41IvLmbXQKJ0bUuj-Im3FyN6O6H_HK3tyJPEVmT-stvOrAV_JR_b5rPUeY2aVA3R-1B1dhsjDTCsVHMgu9gHKE" />
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-headline text-primary">Sr. Suchita</h4>
+                        <p class="text-secondary font-bold tracking-widest text-xs uppercase">Correspondent</p>
+                    </div>
+                    <p class="text-on-surface-variant italic">"Steering our institution towards spiritual and academic
+                        growth since the very beginning."</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl editorial-shadow text-center space-y-6">
+                    <div
+                        class="w-40 h-40 rounded-full overflow-hidden mx-auto shadow-lg border-4 border-surface-container">
+                        <img alt="Sr. Sherly Sebastian" class="w-full h-full object-cover"
+                            data-alt="Close up of school principal smiling, professional office environment"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfMJPdKX5voyXEsdm-fNiUDH4W5GBGFNL_JqksTrchec5qrZo2PHGZ2KE-GNaLCivsdvEaq2zUO44d1NyyoeWvUetiDy0Adh2QEbAvCmY9300pN-o-a9BnH0cL-a7BfedwHtQncdiV9VcM8EVxyJBiHgeUGrK8gRG-xje7i10Jd9_FbKf3NLTfqcQfyl6Ub3AEw-nJmMwLlJzjdvgdroMqBUOuAkG9EpWLXTeCQQpGN-bk7KAxJew0bbxVuksPue8-WlEhgvzIhO0" />
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-headline text-primary">Sr. Sherly Sebastian</h4>
+                        <p class="text-secondary font-bold tracking-widest text-xs uppercase">Principal</p>
+                    </div>
+                    <p class="text-on-surface-variant italic">"Committed to excellence in education and the holistic
+                        development of our students."</p>
+                </div>
+            </div>
+        </section>
+        <!-- Media & Toppers -->
+        <section class="py-24 bg-surface">
+            <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Videos -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-2xl font-headline text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary">play_circle</span> Latest Highlights
+                    </h3>
+                    <div class="aspect-video bg-black rounded-2xl overflow-hidden relative group">
+                        <img alt="Video Thumbnail" class="w-full h-full object-cover opacity-80"
+                            data-alt="Cinematic wide shot of school cultural festival stage with vibrant lighting and students performing"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0MFmUtWThIk6BtJx3p9bjKN_1LW7QwZZrQoNsZfNzTbbMbFGn9_KT1yno8GqzDYa6fIWDMeZZXGRPLT-myPyNCKF059isEGT1b5EXmJ-ZEHP2OgNr7Azow4vijMfO41On-t4zPFtme-rS3DbnyoqTpk1hKnXT6TH_d19MzYAQhz_aYiZJwmNSkYabYD41TeofyErj9nRw4kYoFYbKJnntL7WVW1oGIITyHTNzxlISNI-NO8nynIL6mAfsCgBt5NnmWIRQlqw9FN8" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button
+                                class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-4xl"
+                                    style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors cursor-pointer border border-transparent hover:border-outline-variant">
+                            <div
+                                class="w-24 h-16 bg-surface-container-highest rounded-lg overflow-hidden flex-shrink-0">
+                                <img class="w-full h-full object-cover" data-alt="School choir singing"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxVa2RxXDdPVjG_RUoWUi9ufO1ujZE193E0fjKN4yUGlLH7ywxxy_6lgbpdwOXQ4fCWLMrQtiPte8XA-vly9WCvv3DDh_mTy5XO6MDxgn2ROvaBMxP06oX2Rg-i8dx7Zy765EX9Yhq4y1bsQsvE4vQ7T7-QHh5hPSnlF0TrhlhQXTK-GiHC7QVdH4llc2vwy9Z-rbuvLqAr9FpL4PVpnj_5gcIldW4h09Wkwg_cbBW2lojnE8gSFZ_e6rm60BPUZExGr3wbnsvLGY" />
+                            </div>
+                            <div>
+                                <h5 class="text-sm font-bold">Annual Day 2023 Gala</h5>
+                                <p class="text-xs text-on-surface-variant">March 12, 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- School Toppers -->
+                <div class="lg:col-span-4 space-y-6">
+                    <h3 class="text-2xl font-headline text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary">emoji_events</span> Our Toppers
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <div
+                                class="aspect-square rounded-2xl overflow-hidden bg-surface-container-high relative group">
+                                <img class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                                    data-alt="Portrait of academic student achiever"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfZNppAGFwBQL7WZIjOx_rriEjcY2gk0-H1iPqrkTrz_Xxf7CNYno7zyHQ2_7CmftHaC7uy-m7fzo9FnqgEuIuUx_oS1ndh-J3IPlmyX6IcaEeDEzbKMtKU5QXWyBi5boWIvA1g0DmxxCEobEvTMixHKqqiFVJWmJW52RzlYoQ7Nb6U02Szf_Xuv03XpC9A4FXxLs05789NZxUheVIZDB99PL8znjtm0FnWYXk5RIXPMUDepjm2i8KzApuJztRs0eKAAr6odiABsk" />
+                                <div
+                                    class="absolute bottom-2 right-2 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded">
+                                    HSC</div>
+                            </div>
+                            <p class="text-center font-bold text-sm">Rahul K.</p>
+                            <p class="text-center text-xs text-on-surface-variant">498/500</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="aspect-square rounded-2xl overflow-hidden bg-surface-container-high relative group">
+                                <img class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                                    data-alt="Portrait of academic student achiever female"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS2N_FqPsywwJ9rOodPn5BWMtHh0oFmAiSG9wdTQtSZSBq74Xgkj6i3Lr0QSa_zaRfwMgT-1GQ-K4_afv7Fbh1naGuUZc3VG7504ipp5mHmmdkvCviyB2akiUYVWwCSo53N6oqj4fLL6ITe41xhNVX6NAiJVWQAkFR9q5Ba_wQhRZXgIeBzCNKb3r4CT8uTOKsT07lacZuNARI25nKjw41RMLykrOzr_--XC63nZ66tMHqm6b1UqUULiXCZPMPIyN_L1QobatvbHc" />
+                                <div
+                                    class="absolute bottom-2 right-2 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded">
+                                    SSLC</div>
+                            </div>
+                            <p class="text-center font-bold text-sm">Meera J.</p>
+                            <p class="text-center text-xs text-on-surface-variant">495/500</p>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full py-4 bg-surface-container-high text-primary font-bold rounded-xl hover:bg-surface-container-highest transition-all">View
+                        All Results</button>
+                </div>
+                <!-- Quick Links -->
+                <div class="lg:col-span-3 space-y-6">
+                    <h3 class="text-2xl font-headline text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary">link</span> Resources
+                    </h3>
+                    <div class="space-y-3">
+                        <a class="flex items-center gap-4 p-4 rounded-xl bg-white editorial-shadow border border-outline-variant/10 hover:border-secondary transition-all group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">download</span>
+                            <span class="font-medium text-sm">Curriculum PDF</span>
+                        </a>
+                        <a class="flex items-center gap-4 p-4 rounded-xl bg-white editorial-shadow border border-outline-variant/10 hover:border-secondary transition-all group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">payments</span>
+                            <span class="font-medium text-sm">Fee Structure</span>
+                        </a>
+                        <a class="flex items-center gap-4 p-4 rounded-xl bg-white editorial-shadow border border-outline-variant/10 hover:border-secondary transition-all group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">assignment</span>
+                            <span class="font-medium text-sm">Exam Schedule</span>
+                        </a>
+                        <a class="flex items-center gap-4 p-4 rounded-xl bg-white editorial-shadow border border-outline-variant/10 hover:border-secondary transition-all group"
+                            href="#">
+                            <span
+                                class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">person_search</span>
+                            <span class="font-medium text-sm">Faculty Directory</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Section -->
+        <section class="py-16 bg-primary">
+            <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center space-y-2">
+                    <span class="material-symbols-outlined text-secondary-container text-4xl">group</span>
+                    <h4 class="text-4xl font-headline text-white font-bold">3284</h4>
+                    <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Students</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="material-symbols-outlined text-secondary-container text-4xl">science</span>
+                    <h4 class="text-4xl font-headline text-white font-bold">6</h4>
+                    <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Labs</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="material-symbols-outlined text-secondary-container text-4xl">school</span>
+                    <h4 class="text-4xl font-headline text-white font-bold">84</h4>
+                    <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Teaching Staff</p>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="material-symbols-outlined text-secondary-container text-4xl">psychiatry</span>
+                    <h4 class="text-4xl font-headline text-white font-bold">11</h4>
+                    <p class="text-white/60 text-xs uppercase tracking-widest font-bold">Non-Teaching</p>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Carousel -->
+        <section class="py-24 overflow-hidden bg-surface-container-low">
+            <div class="max-w-7xl mx-auto px-8 mb-12 flex justify-between items-end">
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-secondary tracking-widest uppercase">Visual Journey</h3>
+                    <h2 class="text-5xl font-headline text-primary leading-tight">Glimpses of Life at Holy Angels</h2>
+                </div>
+                <div class="flex gap-4">
+                    <button
+                        class="w-12 h-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button
+                        class="w-12 h-12 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex gap-8 overflow-x-hidden px-8">
+                <div class="min-w-[400px] h-80 rounded-3xl overflow-hidden shadow-xl">
+                    <img class="w-full h-full object-cover"
+                        data-alt="Wide shot of a crowded high-tech school auditorium during an event"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtijemcvmNbav7Sx52h16-pMHTNmFAvpKYuaua77FN9jap9OH59CYA6ietr3CRrQ0muYG0J3MZY4we0GpG-yqDCwIj3LZRgl0ykheYspZCUo6xx7RikVJtf0sE9u_uKVuvCks5rcRYDhMNOsAJnZid-k_aAOnUgOawe55qmApzwVCaA6xKfyiZtpo39W3y1TE84HDIrSoLCEUwZWwaoVhACJw2AEkuu9Ejy-6bC5UxEMaB2QZwxzTHyXNI60LOlxzLDlYUUy5QE3c" />
+                </div>
+                <div class="min-w-[600px] h-80 rounded-3xl overflow-hidden shadow-xl">
+                    <img class="w-full h-full object-cover"
+                        data-alt="Students participating in a science experiment in a modern laboratory"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJBIVQCTK-9eBnT3ucnBMAWpYqNJKGlyjYc5xpT2djBXxPJIpJ-S70MxvUVgL5axekDex5XuiyUcA7Uws4zCJcqG8slAhv_UeLc2dNglaT_-cubd4H7venIDf2TTnBuK1HklFumFXzVQww4wqA2n2HszYQwqhvX6plIJQkccNkJZo8CmW2dzm0Z5kJbRsRclMwbeDzzsAJwuve5AXOOQy3iRauKUfvPCKXDEcO0Ak9uhy3qi-t9-RDw3z6biXWISGw_inBnTpqKZY" />
+                </div>
+                <div class="min-w-[400px] h-80 rounded-3xl overflow-hidden shadow-xl">
+                    <img class="w-full h-full object-cover"
+                        data-alt="Outdoor school track and field with athletes warming up at sunset"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1XCaQNxJH-4g_pyJw2LdAi0DIdYr190bSalJrO15du9GYb_UA5lAkv3JYOF5gE9KMzWCtAOP4JJh6BtCgP-zDUjxh3PeCGS3hxkghOPS04rZkeGx3gL56Lfuk3S-xotFdwf0aSUn_0rYp0WQWPOGADDhjlNBWUOJEm1JvBcyIFJabALvvDYDLs2FCaQ9ba8zhAWsob3bqXZvouyRuGbc7wVFrcDlkB78KLUyWFhcwH9uzr0WZK3Q-cHi3LX_UAwoUWP3s0v4Phyw" />
+                </div>
+            </div>
+            <div class="flex justify-center mt-12 gap-2">
+                <div class="w-8 h-2 rounded-full bg-secondary"></div>
+                <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+                <div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+            </div>
+        </section>
+        <!-- Newsletter -->
+        <section class="py-24 max-w-5xl mx-auto px-8">
+            <div
+                class="bg-surface-container-highest p-12 rounded-[3rem] text-center space-y-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 text-primary/5">
+                    <span class="material-symbols-outlined text-[160px]">mail</span>
+                </div>
+                <div class="relative z-10 space-y-4">
+                    <h2 class="text-4xl font-headline text-primary">Stay Connected</h2>
+                    <p class="text-on-surface-variant max-w-lg mx-auto">Subscribe to our monthly newsletter to receive
+                        the latest updates, academic achievements, and event highlights directly to your inbox.</p>
+                    <div class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto mt-8">
+                        <input
+                            class="flex-grow px-6 py-4 rounded-xl border-none bg-white text-on-surface focus:ring-2 focus:ring-primary editorial-shadow"
+                            placeholder="Enter your email address" type="email" />
+                        <button
+                            class="px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-all">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <footer class="bg-red-950 dark:bg-black w-full pt-20 pb-10">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-16 px-12 max-w-7xl mx-auto text-left border-b border-white/5 pb-16">
+            <div class="space-y-6">
+                <span class="text-2xl font-serif text-yellow-500 mb-6 block">Holy Angels' School</span>
+                <p class="text-red-100/70 text-sm leading-relaxed">
+                    Founded in 1964, Holy Angels' Matriculation Higher Secondary School is a premier educational
+                    institution in Salem, dedicated to academic excellence and moral integrity.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
+                            class="material-symbols-outlined">social_leaderboard</span></a>
+                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
+                            class="material-symbols-outlined">mail</span></a>
+                    <a class="text-yellow-500 hover:text-white transition-colors" href="#"><span
+                            class="material-symbols-outlined">call</span></a>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h4 class="text-yellow-500 font-bold uppercase tracking-widest text-sm">Quick Links</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <ul class="space-y-3">
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">History</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Admissions</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Alumni</a></li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Careers</a></li>
+                        <li><a class="text-red-100/60 hover:text-yellow-400 transition-colors text-sm hover:translate-x-2 inline-block transition-transform duration-300"
+                                href="#">Contact Info</a></li>
+                        <li><a class="text-yellow-500 underline font-bold text-sm" href="#">Fees Payment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h4 class="text-yellow-500 font-bold uppercase tracking-widest text-sm">Contact Details</h4>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">location_on</span>
+                        <span>Holy Angels' School, Fairlands, Salem - 636016, Tamil Nadu.</span>
+                    </li>
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">call</span>
+                        <span>+91 427 231 4352, +91 427 231 6678</span>
+                    </li>
+                    <li class="flex gap-3 text-red-100/70 text-sm">
+                        <span class="material-symbols-outlined text-yellow-500">mail</span>
+                        <span>info@holyangelsalem.edu.in</span>
+                    </li>
+                </ul>
+                <div class="pt-4">
+                    <button
+                        class="bg-yellow-500 text-red-950 px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-white transition-colors focus:ring-2 focus:ring-yellow-500 focus:ring-offset-4 focus:ring-offset-red-950">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">smartphone</span>
+                        School Mobile App
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 px-12 max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-4 text-center">
+            <p class="text-red-100/40 text-xs">© 2024 Holy Angels' Matric Hr. Sec. School. All Rights Reserved.</p>
+            <div class="flex gap-6 text-red-100/40 text-xs">
+                <a class="hover:text-yellow-500 transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-yellow-500 transition-colors" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
